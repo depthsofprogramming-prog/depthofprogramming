@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Certificate | Depths of Programming</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen font-[Inter]">
+
+  <div class="bg-white rounded-2xl shadow-xl p-10 w-full max-w-md text-center">
+    <h1 class="text-3xl font-extrabold text-indigo-600 mb-4">🔍 Certificate Verification</h1>
+    <p id="status" class="text-gray-600 mb-6">Verifying certificate...</p>
+
+    <div id="result" class="hidden space-y-2 text-gray-700 text-left border-t pt-4">
+      <p><strong>Certificate ID:</strong> <span id="certID"></span></p>
+      <p><strong>Name:</strong> <span id="certName"></span></p>
+      <p><strong>Email:</strong> <span id="certEmail"></span></p>
+      <p><strong>Course:</strong> <span id="certCourse"></span></p>
+      <p><strong>Phone:</strong> <span id="certPhone"></span></p>
+      <p><strong>Issued On:</strong> <span id="certDate"></span></p>
+    </div>
+
+    <div id="notFound" class="hidden text-red-600 font-semibold mt-4">
+      ❌ Invalid or Fake Certificate ID
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://waagyblfnpxzbuokcyww.supabase.co";
+    const SUPABASE_KEY =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndhYWd5YmxmbnB4emJ1b2tjeXd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI5MzQ0MTQsImV4cCI6MjA3ODUxMDQxNH0.uUpImiLIADsKMOxvpsITuHb9nASbgaASeLTjSupjWVw";
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function verifyCertificate() {
+      const params = new URLSearchParams(window.location.search);
+      const certID = params.get("id");
+
+      const status = document.getElementById("status");
+      const resultBox = document.getElementById("result");
+      const notFound = document.getElementById("notFound");
+
+      if (!certID) {
+        status.textContent = "❌ No certificate ID found in URL.";
+        return;
+      }
+
+      status.textContent = "🔄 Checking certificate ID...";
+
+      // 🔍 Supabase me search karo
+      const { data, error } = await client
+        .from("form_data")
+        .select("*")
+        .ilike("certID", certID)
+        .maybeSingle();
+
+
+      if (error || !data) {
+        status.style.display = "none";
+        notFound.classList.remove("hidden");
+        return;
+      }
+
+      // ✅ Agar record mil gaya
+      status.textContent = "✅ Certificate Verified!";
+      status.classList.add("text-green-600", "font-semibold");
+      resultBox.classList.remove("hidden");
+
+      document.getElementById("certID").textContent = data.certID;
+      document.getElementById("certName").textContent = data.name;
+      document.getElementById("certEmail").textContent = data.email;
+      document.getElementById("certCourse").textContent = data.course;
+      document.getElementById("certPhone").textContent = data.phone || "N/A";
+      document.getElementById("certDate").textContent = new Date(data.created_at).toLocaleDateString();
+    }
+
+    verifyCertificate();
+  </script>
+</body>
+</html>

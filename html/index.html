@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML5 Basics Course</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- 🌐 Navbar -->
+  <nav class="flex justify-between items-center px-8 py-4 bg-white shadow-md">
+    <h1 class="text-2xl font-bold text-indigo-600">HTML5 Basics</h1>
+    <div class="space-x-6">
+      <a href="index.html" class="hover:text-indigo-600 font-medium">Home</a>
+      <a href="structure.html" class="hover:text-indigo-600 font-medium">Structure</a>
+      <a href="tags.html" class="hover:text-indigo-600 font-medium">Tags</a>
+      <a href="forms.html" class="hover:text-indigo-600 font-medium">Forms</a>
+      <a href="practice.html" class="hover:text-indigo-600 font-medium">Practice</a>
+    </div>
+  </nav>
+
+  <!-- 🏠 Hero Section -->
+  <section class="text-center py-20 bg-gradient-to-r from-indigo-500 to-purple-500 text-white">
+    <h2 class="text-4xl font-extrabold mb-4">Welcome to HTML5 Basics</h2>
+    <p class="text-lg max-w-2xl mx-auto">
+      Learn how to build the foundation of every website — structure, elements, forms, and modern HTML5 tags.
+    </p>
+
+      <a onclick="openAdModal()" 
+     class="mt-8 inline-block px-8 py-4 rounded-full font-semibold text-lg bg-white text-indigo-600 hover:-translate-y-1 transition transform shadow-lg cursor-pointer">
+     Start Learning
+  </a>
+
+  </section>
+
+  <!-- ads-shwo on modal  -->
+   <div id="adModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 relative max-w-md w-full text-center">
+      <button onclick="closeAdModal()" 
+              class="absolute top-3 right-4 text-2xl text-gray-500 hover:text-black">&times;</button>
+      
+      <h2 class="text-2xl font-bold mb-3 text-indigo-700">Sponsored Content</h2>
+      <p class="mb-4 text-gray-600">Your ad will appear below. Please wait a few seconds...</p>
+
+      <!-- Smartlink Ad (Inside Modal) -->
+      <iframe id="adFrame"
+              src="https://www.effectivegatecpm.com/sjy8er7h9?key=97e6d71c92640f8d3ed796812be43e23"
+              width="100%" height="250"
+              frameborder="0" scrolling="no"
+              class="rounded-lg border bg-gray-50"></iframe>
+
+      <!-- Continue Button -->
+      <button id="continueBtn" onclick="visited_page()" 
+              class="mt-6 px-6 py-3 bg-indigo-600 text-white rounded-full text-lg font-semibold hover:bg-indigo-700 transition hidden">
+        Continue
+      </button>
+    </div>
+  </div>
+
+
+  <!-- 📘 Course Overview -->
+  <section class="max-w-5xl mx-auto py-16 px-6">
+    <h3 class="text-3xl font-bold text-center mb-10">What You'll Learn</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🧱</div>
+        <h4 class="text-xl font-semibold mb-2">HTML Structure</h4>
+        <p>Understand how an HTML page is organized using elements like <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code>.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🏷️</div>
+        <h4 class="text-xl font-semibold mb-2">Common Tags</h4>
+        <p>Learn about headings, paragraphs, links, images, and lists to create content-rich pages.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-md hover:-translate-y-1 transition">
+        <div class="text-4xl mb-3">🧠</div>
+        <h4 class="text-xl font-semibold mb-2">Hands-on Practice</h4>
+        <p>Apply your learning by building a simple webpage and understanding real-world usage of HTML.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 📞 Footer -->
+  <footer class="text-center py-6 bg-gray-100 text-gray-600">
+    © 2025 HTML5 Basics Course — Built with ❤️ using Tailwind CSS
+  </footer>
+
+  <script>
+    // open modal
+      function openAdModal() {
+      document.getElementById("adModal").classList.remove("hidden");
+      // Show Continue button after 5 seconds
+      setTimeout(() => {
+        document.getElementById("continueBtn").classList.remove("hidden");
+      }, 5000);
+    }
+
+    // Close modal manually
+    function closeAdModal() {
+      document.getElementById("adModal").classList.add("hidden");
+    }
+
+    // Continue to next page
+    function visited_page() {
+      const currentPage = window.location.pathname.split("/").pop(); 
+      localStorage.setItem("visited_" + currentPage, true);
+      window.location.href = `structure.html`;
+    }
+  </script>
+
+<!-- Insert Adsterra Social Bar script above </body> -->
+</body>
+</html>

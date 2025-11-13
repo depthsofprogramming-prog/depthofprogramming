@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificate | HTML5 Basics</title>
+
+    <!-- Tailwind + Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="logo.png" />
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      .certificate-border {
+        border: 4px solid #d4af37;
+        border-radius: 10px;
+        background: #fffdf5;
+        margin: 0 auto;
+        max-width: 1050px;
+      }
+
+      .watermark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 90px;
+        font-weight: 800;
+        color: rgba(200, 200, 200, 0.15);
+        z-index: 0;
+        letter-spacing: 10px;
+      }
+
+      #response {
+        margin-top: 20px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 16px;
+        transition: opacity 0.5s ease;
+      }
+
+      @media print {
+        body {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+          background: white;
+        }
+
+        nav,
+        section:not(.certificate-section),
+        footer {
+          display: none !important;
+        }
+
+        .certificate-section {
+          display: block !important;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+
+        #downloadBtn {
+          display: none;
+        }
+      }
+
+      /* 🌍 Dropdown styling */
+      .dropdown {
+        position: relative;
+        width: 100%;
+      }
+
+      .dropdown-btn {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: white;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background: white;
+        width: 100%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 10;
+      }
+
+      .dropdown-content div:hover {
+        background: #f3f4f6;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800">
+    <!-- 🌐 Navbar -->
+    <nav class="flex justify-between items-center px-8 py-4 bg-white shadow-md">
+      <h1 class="text-2xl font-bold text-indigo-600">Depths of Programming</h1>
+      <div class="space-x-6">
+        <a href="index.html" class="hover:text-indigo-600 font-medium">Home</a>
+        <a href="structure.html" class="hover:text-indigo-600 font-medium">Structure</a>
+        <a href="tags.html" class="hover:text-indigo-600 font-medium">Tags</a>
+        <a href="forms.html" class="hover:text-indigo-600 font-medium">Forms</a>
+        <a href="practice.html" class="hover:text-indigo-600 font-medium">Practice</a>
+        <a href="certificate.html" class="text-indigo-600 font-semibold">Certificate</a>
+      </div>
+    </nav>
+
+    <!-- 🏆 Header -->
+    <section class="text-center py-16 bg-gradient-to-r from-indigo-500 to-purple-500 text-white">
+      <h2 class="text-4xl font-extrabold mb-4">Generate Your Certificate</h2>
+      <p class="text-lg max-w-2xl mx-auto">
+        Enter your name to receive your official
+        <strong>Depths of Programming</strong> certificate for the
+        <strong>HTML5 Basics</strong> course.
+      </p>
+    </section>
+
+    <!-- 📘 Form Section -->
+    <section class="max-w-xl mx-auto py-16 px-6">
+      <div class="bg-white p-8 rounded-2xl shadow-md">
+        <h3 class="text-2xl font-bold mb-4 text-indigo-600 text-center">
+          Certificate Form
+        </h3>
+
+        <form id="certificateForm" class="space-y-6">
+          <div>
+            <label for="name" class="block font-semibold mb-1">Full Name:</label>
+            <input type="text" id="name" class="w-full border border-gray-300 rounded-md p-3" required />
+          </div>
+
+          <div>
+            <label for="email" class="block font-semibold mb-1">Email:</label>
+            <input type="email" id="email" class="w-full border border-gray-300 rounded-md p-3" required />
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">Phone Number:</label>
+            <div class="dropdown">
+              <div class="dropdown-btn" id="dropdownBtn">-- Select Country --</div>
+              <div class="dropdown-content" id="dropdownList"></div>
+            </div>
+            <input type="tel" id="mobileNO" class="w-full border border-gray-300 rounded-md p-3 mt-2" placeholder="Enter your number" />
+          </div>
+
+          <div>
+            <label for="course" class="block font-semibold mb-1">Course:</label>
+            <input type="text" id="course" value="HTML5 Basics" readonly class="w-full border border-gray-300 rounded-md p-3 bg-gray-100" />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white py-3 rounded-full font-semibold shadow-lg hover:-translate-y-1 transition"
+          >
+            Generate Certificate
+          </button>
+        </form>
+      </div>
+
+      <div id="response"></div>
+
+      <!-- 🎓 Certificate Display -->
+      <section class="certificate-section">
+        <div id="certificateCard" class="hidden mt-12 relative certificate-border px-4 py-10 shadow-2xl text-center">
+          <div class="watermark">CODE</div>
+          <div class="relative z-10">
+            <div class="flex justify-center mb-4">
+              <img src="logo.png" alt="Logo" class="w-20 h-20" />
+            </div>
+
+            <h3 class="text-indigo-600 font-semibold tracking-widest mb-2 uppercase">
+              Depths of Programming
+            </h3>
+            <hr class="w-24 border-t-2 border-indigo-400 mx-auto mb-4" />
+
+            <h2 class="text-3xl font-extrabold text-purple-700 mb-2">Certificate of Completion</h2>
+            <p class="italic text-gray-700 mb-4">This is proudly presented to</p>
+
+            <h1 id="displayName" class="text-3xl font-extrabold text-indigo-700 mb-3"></h1>
+            <p class="text-gray-700 mb-2">for successfully completing the course</p>
+            <h3 id="displayCourse" class="text-xl font-semibold text-purple-700 mb-4"></h3>
+
+            <div id="extraInfo" class="mt-6 space-y-2 text-sm text-gray-600"></div>
+            <div id="qrCode" class="mt-4 flex justify-center"></div>
+
+            <div class="mt-10 text-gray-600">
+              <p class="text-sm">
+                Certified by
+                <span class="font-semibold text-indigo-600">Depths of Programming</span>
+              </p>
+              <p class="text-xs text-gray-400 mt-2">© 2025 Depths of Programming | All Rights Reserved</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="downloadSection" class="hidden text-center mt-6">
+          <button
+            id="downloadBtn"
+            class="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-full font-semibold shadow-lg hover:-translate-y-1 transition"
+          >
+            🖨️ Print Certificate
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="text-center py-6 bg-gray-100 text-gray-600">
+      © 2025 Depths of Programming — Built with ❤️ using Tailwind CSS
+    </footer>
+
+    <!-- 🧠 Script -->
+    <script>
+      const SUPABASE_URL = "https://waagyblfnpxzbuokcyww.supabase.co";
+      const SUPABASE_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndhYWd5YmxmbnB4emJ1b2tjeXd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI5MzQ0MTQsImV4cCI6MjA3ODUxMDQxNH0.uUpImiLIADsKMOxvpsITuHb9nASbgaASeLTjSupjWVw";
+      const API_URL = "https://countries-apis.onrender.com/api/countries";
+      const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      const form = document.getElementById("certificateForm");
+      const certificateCard = document.getElementById("certificateCard");
+      const downloadSection = document.getElementById("downloadSection");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const extraInfo = document.getElementById("extraInfo");
+      const response = document.getElementById("response");
+      const dropdownList = document.getElementById("dropdownList");
+      const dropdownBtn = document.getElementById("dropdownBtn");
+      let selectedCode = "";
+
+      // 🌍 Load Country List
+      async function loadCountries() {
+        dropdownList.innerHTML = `<div>Loading...</div>`;
+        try {
+          const res = await fetch(API_URL);
+          const data = await res.json();
+          dropdownList.innerHTML = "";
+          data.forEach((country) => {
+            const item = document.createElement("div");
+            item.className = "p-2 hover:bg-gray-100 cursor-pointer";
+            item.innerHTML = `
+              <div class="flex gap-2">
+                <img src="${country.flag}" alt="${country.country}" class="w-5 h-3 border rounded">
+                <span>${country.code} (${country.name})</span>
+              </div>`;
+            item.addEventListener("click", () => {
+              selectedCode = country.code;
+              dropdownBtn.innerHTML = `<div class="flex gap-2">
+                <img src="${country.flag}" alt="${country.country}" class="w-5 h-3 border rounded">
+                <span>${country.code} (${country.name})</span>
+              </div>`;
+              dropdownList.style.display = "none";
+            });
+            dropdownList.appendChild(item);
+          });
+        } catch (err) {
+          dropdownList.innerHTML = `<div>❌ Failed to load countries.</div>`;
+        }
+      }
+      window.addEventListener("DOMContentLoaded", loadCountries);
+
+      dropdownBtn.addEventListener("click", () => {
+        dropdownList.style.display =
+          dropdownList.style.display === "block" ? "none" : "block";
+      });
+
+      window.addEventListener("click", (e) => {
+        if (!e.target.closest(".dropdown")) dropdownList.style.display = "none";
+      });
+
+      // 🧩 Check if all lessons completed
+      function allLessonsCompleted() {
+        const lessons = [
+          "visited_index.html",
+          "visited_practice.html",
+          "visited_structure.html",
+          "visited_tags.html",
+          "visited_forms.html"
+        ];
+        return lessons.every((key) => localStorage.getItem(key) === "true");
+      }
+
+      // ⚠️ Show Modal
+      function showIncompleteModal() {
+        const modal = document.createElement("div");
+        modal.innerHTML = `
+          <div class="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+            <div class="bg-white p-8 rounded-2xl shadow-lg max-w-sm text-center">
+              <h2 class="text-2xl font-bold text-red-500 mb-3">⚠️ Complete All Lessons</h2>
+              <p class="text-gray-700 mb-6">Please complete all lessons before generating your certificate.</p>
+              <button id="goHomeBtn" class="px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition">
+                Go to Home
+              </button>
+            </div>
+          </div>`;
+        document.body.appendChild(modal);
+        document.getElementById("goHomeBtn").addEventListener("click", () => {
+          window.location.href = "index.html";
+        });
+      }
+
+      // 🪄 Certificate Generation
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (!allLessonsCompleted()) {
+          showIncompleteModal();
+          return;
+        }
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const course = document.getElementById("course").value.trim();
+        const mobileNO = document.getElementById("mobileNO").value.trim();
+        const phone = `${selectedCode} ${mobileNO}`;
+          const { data: existing, error: fetchError } = await client
+    .from("form_data")
+    .select("email")
+    .eq("email", email)
+    .maybeSingle();
+
+  if (existing) {
+    response.innerHTML =
+      "<span style='color:#dc2626;'>⚠️ This email is already registered. Please use another email.</span>";
+    response.style.color = "#dc2626";
+    return;
+  }
+
+  if (fetchError) {
+    response.textContent =
+      "❌ Error checking email: " + fetchError.message;
+    response.style.color = "red";
+    return;
+  }
+
+        const certID =
+          "DOP-" +
+          Date.now().toString(36).toUpperCase() +
+          "-" +
+          Math.random().toString(36).slice(2, 6).toUpperCase();
+        const date = new Date().toLocaleDateString();
+
+        const { error } = await client
+          .from("form_data")
+          .insert([{ certID, name, email, course, phone }]);
+
+        if (error) {
+          response.textContent = "❌ Error saving to Supabase: " + error.message;
+          response.style.color = "red";
+          return;
+        }
+
+        response.textContent = "✅ Certificate generated successfully!";
+        response.style.color = "green";
+
+        document.getElementById("displayName").textContent = name;
+        document.getElementById("displayCourse").textContent = course;
+        extraInfo.innerHTML = `
+          <p><strong>Certificate ID:</strong> ${certID}</p>
+          <p><strong>Issued on:</strong> ${date}</p>
+        `;
+
+        const qrEl = document.getElementById("qrCode");
+        qrEl.innerHTML = "";
+        new QRCode(qrEl, {
+          text: `https://depthsofprogramming.edgeone.app/dop/verify.html?id=${certID}`,
+          width: 100,
+          height: 100,
+        });
+
+        certificateCard.classList.remove("hidden");
+        downloadSection.classList.remove("hidden");
+        certificateCard.scrollIntoView({ behavior: "smooth" });
+        form.reset();
+        selectedCode = "";
+        dropdownBtn.innerHTML = "-- Select Country --";
+      });
+
+      // 🖨️ Download Certificate
+     downloadBtn.addEventListener("click", async () => {
+  const { jsPDF } = window.jspdf;
+  const cert = document.getElementById("certificateCard");
+
+  // Temporarily scale certificate to A4 ratio
+  const originalStyle = cert.style.cssText;
+  cert.style.transform = "scale(1)";
+  cert.style.transformOrigin = "top left";
+  cert.style.width = "1123px"; // A4 width in px (approx for 96dpi)
+  cert.style.height = "794px"; // A4 height in px (approx)
+  cert.style.margin = "0 auto";
+
+  // High-quality capture
+  const canvas = await html2canvas(cert, {
+    scale: 2, // 2x scale for better resolution
+    useCORS: true,
+    backgroundColor: "#fffdf5",
+  });
+
+  const imgData = canvas.toDataURL("image/png");
+
+  // Restore original style
+  cert.style.cssText = originalStyle;
+
+  // Create PDF
+  const pdf = new jsPDF("landscape", "pt", "a4");
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+
+  // Calculate image size to perfectly fit A4
+  const imgWidth = pageWidth;
+  const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+  // Center vertically (no white gaps)
+  const yOffset = (pageHeight - imgHeight) / 2;
+
+  pdf.addImage(imgData, "PNG", 0, yOffset, imgWidth, imgHeight, "", "FAST");
+  pdf.save("Certificate.pdf");
+
+  // ✅ Clear progress after successful download
+  localStorage.clear();
+});
+
+    </script>
+  </body>
+</html>

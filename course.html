@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Depths of Programming - Courses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0e27;
+    }
+
+    /* Animated Background */
+    .bg-animation::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+  </style>
+</head>
+<body class="text-white overflow-x-hidden relative">
+
+  <!-- Background Effects -->
+  <div class="fixed inset-0 bg-gradient-to-br from-[#0a0e27] via-[#1a1f3a] to-[#0a0e27] z-0 bg-animation"></div>
+  <div class="fixed w-[400px] h-[400px] bg-gradient-to-br from-indigo-500 to-violet-500 rounded-full blur-[60px] opacity-40 top-[-100px] left-[-100px] animate-[float_20s_ease-in-out_infinite]"></div>
+  <div class="fixed w-[300px] h-[300px] bg-gradient-to-br from-pink-500 to-rose-500 rounded-full blur-[60px] opacity-40 bottom-[-100px] right-[-100px] animate-[float_20s_ease-in-out_infinite_5s]"></div>
+  <div class="fixed w-[350px] h-[350px] bg-gradient-to-br from-sky-500 to-cyan-400 rounded-full blur-[60px] opacity-40 top-[50%] right-[10%] animate-[float_20s_ease-in-out_infinite_10s]"></div>
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full backdrop-blur-xl bg-[#0a0e27b3] border-b border-indigo-500/20 z-50">
+    <nav class="max-w-[1400px] mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-extrabold bg-gradient-to-r from-indigo-500 to-pink-500 bg-clip-text text-transparent">Depths of Programming</h1>
+      <ul class="hidden md:flex gap-8 text-slate-300 font-medium">
+        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+        <li><a href="#courses" class="hover:text-white transition">All Courses</a></li>
+        <li><a href="#learning-paths" class="hover:text-white transition">Learning Paths</a></li>
+        <li><a href="#community" class="hover:text-white transition">Community</a></li>
+        <li><a href="#about" class="hover:text-white transition">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 pt-28">
+    <section class="text-center max-w-4xl mx-auto px-6">
+      <h2 class="text-5xl font-extrabold bg-gradient-to-r from-white via-indigo-400 to-pink-500 bg-clip-text text-transparent mb-4">Explore Our Courses</h2>
+      <p class="text-slate-400 text-lg mb-10">Master programming with our comprehensive courses. From web development to data structures, we've got you covered.</p>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        <button class="filter-btn bg-indigo-600 text-white px-6 py-2 rounded-full font-semibold shadow hover:scale-105 transition">All Courses</button>
+        <button class="filter-btn bg-white/10 text-slate-300 px-6 py-2 rounded-full font-semibold hover:bg-indigo-500 hover:text-white transition">Beginner</button>
+        <button class="filter-btn bg-white/10 text-slate-300 px-6 py-2 rounded-full font-semibold hover:bg-indigo-500 hover:text-white transition">Intermediate</button>
+        <button class="filter-btn bg-white/10 text-slate-300 px-6 py-2 rounded-full font-semibold hover:bg-indigo-500 hover:text-white transition">Advanced</button>
+        <button class="filter-btn bg-white/10 text-slate-300 px-6 py-2 rounded-full font-semibold hover:bg-indigo-500 hover:text-white transition">Web Development</button>
+        <button class="filter-btn bg-white/10 text-slate-300 px-6 py-2 rounded-full font-semibold hover:bg-indigo-500 hover:text-white transition">Programming</button>
+      </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="max-w-[1400px] mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Example Course Card -->
+      <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl overflow-hidden hover:scale-[1.02] hover:border-indigo-400 transition-all">
+        <div class="bg-gradient-to-r from-orange-500 to-pink-600 p-8 text-center relative">
+          <span class="absolute top-4 right-4 bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold uppercase">Beginner</span>
+          <div class="text-6xl">📄</div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-3">HTML5 Basics</h3>
+          <p class="text-slate-400 mb-4">Learn the basics of HTML to structure web pages and create a strong foundation for web development.</p>
+          <div class="flex flex-wrap gap-3 text-sm text-slate-400 mb-4">
+            <span>⏱️ 25 hours</span>
+            <span>📚 8 modules</span>
+            <span>👥 12.5K students</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs">Semantic HTML</span>
+            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs">Forms</span>
+            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs">Multimedia</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-white/10 pt-4">
+            <a onclick="starthtml()" class="bg-gradient-to-r from-indigo-500 to-violet-500 text-white px-5 py-2 rounded-full font-semibold hover:scale-105 transition">Start Learning</a>
+            <div class="text-yellow-400 font-semibold">⭐ 4.8 (2.3K)</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+       <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl overflow-hidden hover:scale-[1.02] hover:border-indigo-400 transition-all">
+        <div class="bg-gradient-to-r from-blue-500 to-red-600 p-8 text-center relative">
+          <span class="absolute top-4 right-4 bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold uppercase">Beginner</span>
+          <div class="text-6xl">🎨</div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-3">CSS Basics</h3>
+          <p class="text-slate-400 mb-4">Learn the basics of CSS to design and style beautiful, responsive web pages.</p>
+          <div class="flex flex-wrap gap-3 text-sm text-slate-400 mb-4">
+            <span>⏱️ 25 hours</span>
+            <span>📚 8 modules</span>
+            <span>👥 12.5K students</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs">Semantic HTML</span>
+            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs">Forms</span>
+            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs">Multimedia</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-white/10 pt-4">
+            <a class=" bg-red text-white px-5 py-2 rounded-full font-semibold hover:scale-105 transition">Coming Soon</a> 
+            <div class="text-yellow-400 font-semibold">⭐ 4.8 (2.3K)</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+       <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl overflow-hidden hover:scale-[1.02] hover:border-indigo-400 transition-all">
+        <div class="bg-gradient-to-r from-yellow-500 to-green-600 p-8 text-center relative">
+          <span class="absolute top-4 right-4 bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold uppercase">Beginner</span>
+          <div class="text-6xl">⚡</div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-3">JavaScript Basics</h3>
+          <p class="text-slate-400 mb-4">Learn the basics of JavaScript. Build interactive web pages and style them beautifully.</p>
+          <div class="flex flex-wrap gap-3 text-sm text-slate-400 mb-4">
+            <span>⏱️ 25 hours</span>
+            <span>📚 8 modules</span>
+            <span>👥 12.5K students</span>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs">Semantic HTML</span>
+            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs">Forms</span>
+            <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs">Multimedia</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-white/10 pt-4">
+            <a class=" bg-red text-white px-5 py-2 rounded-full font-semibold hover:scale-105 transition">Coming Soon</a>
+            <div class="text-yellow-400 font-semibold">⭐ 4.8 (2.3K)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duplicate above card and just change gradient, emoji, title, etc for each course -->
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-20 py-10 text-center bg-[#0a0e27]/60 border-t border-indigo-500/20 backdrop-blur-xl">
+    <p class="text-slate-400">© 2025 Depths of Programming. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function starthtml()
+    {
+        window.location.href = `html/index.html`;
+    }
+  </script>
+
+</body>
+</html>
